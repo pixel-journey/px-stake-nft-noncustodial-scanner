@@ -95,3 +95,8 @@ export function settleStale(
   }
   return { cleared: true, reward: 0n, previousOwner: row.owner };
 }
+
+/** Which gate to call. Does not claim, settle, or move the NFT. */
+export function stakeRoute(row: StakeRow, chain: ChainAsset): "claim" | "settle" {
+  return ownerMatches(row, chain) ? "claim" : "settle";
+}
