@@ -110,3 +110,8 @@ export function stakeRoute(row: StakeRow, chain: ChainAsset): "claim" | "settle"
 export function isClaimRoute(row: StakeRow, chain: ChainAsset): boolean {
   return stakeRoute(row, chain) === "claim";
 }
+
+/** True when stakeRoute would return "settle". */
+export function isSettleRoute(row: StakeRow, chain: ChainAsset): boolean {
+  return stakeRoute(row, chain) === "settle";
+}
