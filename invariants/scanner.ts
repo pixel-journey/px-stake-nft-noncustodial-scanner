@@ -105,3 +105,8 @@ export function settleStale(
 export function stakeRoute(row: StakeRow, chain: ChainAsset): "claim" | "settle" {
   return ownerMatches(row, chain) ? "claim" : "settle";
 }
+
+/** True when stakeRoute would return "claim". */
+export function isClaimRoute(row: StakeRow, chain: ChainAsset): boolean {
+  return stakeRoute(row, chain) === "claim";
+}
