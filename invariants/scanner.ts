@@ -66,6 +66,11 @@ export function ownerMatches(row: StakeRow, chain: ChainAsset): boolean {
   return chain.owner === row.owner;
 }
 
+/** True when the NFT moved away from the registered owner (settle path). */
+export function isStale(row: StakeRow, chain: ChainAsset): boolean {
+  return !ownerMatches(row, chain);
+}
+
 /**
  * Claim path gate: chain owner must still be the staker.
  * Returns the weight used for reward math (caller supplies reward formula).
