@@ -115,3 +115,8 @@ export function isClaimRoute(row: StakeRow, chain: ChainAsset): boolean {
 export function isSettleRoute(row: StakeRow, chain: ChainAsset): boolean {
   return stakeRoute(row, chain) === "settle";
 }
+
+/** True when the row weight equals the lab ceiling. Does not transfer an NFT. */
+export function isMaxWeight(row: StakeRow): boolean {
+  return row.weight === MAX_WEIGHT;
+}
