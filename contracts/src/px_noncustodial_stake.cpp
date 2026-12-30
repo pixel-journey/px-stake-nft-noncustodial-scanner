@@ -56,7 +56,7 @@ public:
 
     // Register an NFT non-custodially: owner pays RAM and keeps the NFT in their own wallet.
     [[eosio::action]]
-    void registerasset(const name& owner, uint64_t asset_id, const name& expected_collection) {
+    void regasset(const name& owner, uint64_t asset_id, const name& expected_collection) {
         require_auth(owner);
         check(still_owns(owner, asset_id, expected_collection), "owner does not currently hold asset in expected collection");
 
