@@ -12,6 +12,8 @@ Educational ownership gate: register a stake pointer without moving the NFT; cla
 
 Emission math: [custodial masterchef](https://github.com/pixel-journey/px-stake-nft-custodial-masterchef).
 
+Asset id `18446744073709551615` registers. A snapshot of asset id `1` with the same owner name is a different asset. [UINT64-IS-AN-ID.md](UINT64-IS-AN-ID.md).
+
 ```bash
 npm test
 ```
